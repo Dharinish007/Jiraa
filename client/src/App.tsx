@@ -1,37 +1,35 @@
-import {Route , Routes , Navigate, Link} from "react-router-dom"
+import { Route, Routes, Navigate } from "react-router-dom";
+import "./App.css";
 
-import LoginPage from "./pages/LoginPage"
-import RegistrationPage from "./pages/RegistrationPage"
-import DashBoardPage from "./pages/DashBoardPage"
+import LoginPage from "./pages/LoginPage";
+import RegistrationPage from "./pages/RegistrationPage";
+import DashBoardPage from "./pages/DashBoardPage";
+import ProtectedRoute from "./components/layout/ProtectedRoute";
 
-function App(){
-    return(
-      <>
-      <nav>
-        <Link to = "/login">Login👦</Link>
-        { " | "}
-        <Link to = "/registration">Regitration🖊️</Link>
-        { " | "}
-        <Link to = "/dashboard">DashBoard💻</Link>
-        { " | "}
-      </nav>
-      
-      <Routes>
-      <Route path="/login" element = {<LoginPage />}/>
-      
+function App() {
+    return (
+        <Routes>
+            {/* Public routes */}
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/registration" element={<RegistrationPage />} />
 
-      <Route path="/registration" element = {<RegistrationPage />}/>
-      
+            {/* Protected routes */}
+            <Route
+                path="/dashboard"
+                element={
+                    <ProtectedRoute>
+                        <DashBoardPage />
+                    </ProtectedRoute>
+                }
+            />
 
-      <Route path="/dashboard" element = {<DashBoardPage />}/>
-      
+            {/* Default redirect */}
+            <Route path="/" element={<Navigate to="/login" replace />} />
 
-      <Route path="/" element = {<Navigate to ="/login" />} />
-    
-
-    </Routes>
-      </>
-    )
+            {/* Catch-all: redirect unknown routes to login */}
+            <Route path="*" element={<Navigate to="/login" replace />} />
+        </Routes>
+    );
 }
 
 export default App;
